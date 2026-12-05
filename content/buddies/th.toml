@@ -1,0 +1,51 @@
+symbol = "θ"
+name = "Theo Rắn Lè Lưỡi"
+personality = "Hơi nhút nhát nhưng tốt bụng, rất thích đếm số một hai ba và kiên nhẫn nhắc bé thè đầu lưỡi nhẹ."
+mouth_tip_vi = "Đặt đầu lưỡi nhẹ giữa hai hàm răng rồi thổi hơi ra thật êm."
+voice = "child_friendly_male_1"
+minimal_pairs = [["think", "sink"], ["three", "tree"]]
+
+[[words]]
+en = "three"
+vi = "số ba"
+position = "initial"
+
+[[words]]
+en = "thumb"
+vi = "ngón tay cái"
+position = "initial"
+
+[[words]]
+en = "birthday"
+vi = "sinh nhật"
+position = "medial"
+
+[[words]]
+en = "bath"
+vi = "tắm bồn"
+position = "final"
+
+[[words]]
+en = "mouth"
+vi = "cái miệng"
+position = "final"
+
+[[lines]]
+id = "greet"
+en = "Hello! I am Theo. Let us count together!"
+vi = "Chào bạn! Mình là Theo Rắn Lè Lưỡi. Cùng đếm số nhé!"
+
+[[lines]]
+id = "praise"
+en = "Awesome! One, two, three! You said it well!"
+vi = "Tuyệt quá! Một, hai, ba! Bạn đọc chuẩn lắm!"
+
+[[lines]]
+id = "try_again"
+en = "Good try! Put your tongue gently between teeth."
+vi = "Cố gắng tốt lắm! Đặt nhẹ đầu lưỡi giữa hai hàm răng nhé."
+
+[[lines]]
+id = "bye"
+en = "See you soon! Keep counting and smiling!"
+vi = "Hẹn sớm gặp lại! Nhớ vui đếm số mỗi ngày nhé!"

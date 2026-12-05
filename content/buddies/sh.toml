@@ -1,0 +1,51 @@
+symbol = "ʃ"
+name = "Shushu Thư Viện"
+personality = "Nói nhỏ nhẹ, dịu dàng, thích kể chuyện cổ tích ở thư viện và dạy bé phát âm êm như tiếng suỵt."
+mouth_tip_vi = "Chu môi ra trước và nói 'shhh' thật êm như nhắc mọi người giữ trật tự."
+voice = "child_friendly_female_2"
+minimal_pairs = [["she", "see"], ["ship", "sip"]]
+
+[[words]]
+en = "shoe"
+vi = "chiếc giày"
+position = "initial"
+
+[[words]]
+en = "sheep"
+vi = "con cừu"
+position = "initial"
+
+[[words]]
+en = "fishing"
+vi = "câu cá"
+position = "medial"
+
+[[words]]
+en = "fish"
+vi = "con cá"
+position = "final"
+
+[[words]]
+en = "brush"
+vi = "bàn chải"
+position = "final"
+
+[[lines]]
+id = "greet"
+en = "Shhh! Hi friend, I am Shushu. Let us read!"
+vi = "Suỵt! Chào bạn, mình là Shushu Thư Viện. Cùng đọc sách nhé!"
+
+[[lines]]
+id = "praise"
+en = "Lovely! Your soft sh sound is so nice!"
+vi = "Hay quá! Âm sh của bạn nghe thật êm ái!"
+
+[[lines]]
+id = "try_again"
+en = "Nice try! Round your lips and blow softly."
+vi = "Khá lắm! Chu tròn môi ra trước rồi thổi nhẹ nhé."
+
+[[lines]]
+id = "bye"
+en = "Goodbye little reader! See you in our library!"
+vi = "Tạm biệt bạn nhỏ đọc sách! Hẹn gặp lại ở thư viện nhé!"

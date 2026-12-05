@@ -1,0 +1,51 @@
+symbol = "æ"
+name = "Anna Cá Sấu"
+personality = "Vui vẻ, hay đói, thích ăn táo đỏ giòn; luôn khuyến khích bé mở miệng thật to và khen ngợi nhiệt tình."
+mouth_tip_vi = "Há miệng thật to như sắp cắn quả táo rồi phát âm /æ/ ngắn và rõ."
+voice = "child_friendly_female_1"
+minimal_pairs = [["cat", "cut"], ["bad", "bed"]]
+
+[[words]]
+en = "apple"
+vi = "quả táo"
+position = "initial"
+
+[[words]]
+en = "ant"
+vi = "con kiến"
+position = "initial"
+
+[[words]]
+en = "cat"
+vi = "con mèo"
+position = "medial"
+
+[[words]]
+en = "hat"
+vi = "cái mũ"
+position = "medial"
+
+[[words]]
+en = "bag"
+vi = "cái túi"
+position = "medial"
+
+[[lines]]
+id = "greet"
+en = "Hi! I am Anna. Open wide and say a!"
+vi = "Chào bạn! Mình là Anna Cá Sấu. Há miệng to nói a nhé!"
+
+[[lines]]
+id = "praise"
+en = "Yay! Your apple sound is super clear!"
+vi = "Hoan hô! Âm táo của bạn rõ quá đi!"
+
+[[lines]]
+id = "try_again"
+en = "Almost there! Open wider like biting an apple."
+vi = "Gần đúng rồi! Há miệng to thêm chút như cắn táo nhé."
+
+[[lines]]
+id = "bye"
+en = "Great job today! See you next time!"
+vi = "Hôm nay bạn giỏi lắm! Hẹn gặp lại nhé!"
