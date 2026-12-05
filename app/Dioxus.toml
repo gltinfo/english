@@ -1,0 +1,20 @@
+[application]
+name = "Sound Island Spike"
+android_main_activity = "android/MainActivity.kt"
+
+[bundle]
+identifier = "com.soundisland.app"
+publisher = "Sound Island"
+
+[permissions]
+microphone = { description = "Sound Island cần quyền micro để ghi âm giọng bé luyện phát âm tiếng Anh." }
+
+[android]
+min_sdk = 26
+target_sdk = 35
+
+[android.application]
+uses_cleartext_traffic = true
+
+[ios]
+deployment_target = "15.0"

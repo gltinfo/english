@@ -1,0 +1,23 @@
+[package]
+name = "sound-app"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Experimental Dioxus mobile spike for push-to-talk audio echo over WebSocket"
+
+[dependencies]
+anyhow.workspace = true
+cpal = { workspace = true, optional = true }
+dioxus.workspace = true
+futures-util.workspace = true
+tokio = { workspace = true, features = ["net", "sync", "time"] }
+tokio-tungstenite.workspace = true
+
+[features]
+default = []
+# Automatically selected by `dx serve --android`, `dx serve --ios`, or `dx bundle`.
+mobile = ["dioxus/mobile", "audio-cpal"]
+# Optional desktop preview (`dx serve --desktop`); on Linux requires WebKitGTK + ALSA.
+desktop = ["dioxus/desktop", "audio-cpal"]
+# Native microphone capture & speaker playback via cpal (AAudio on Android, CoreAudio on iOS).
+audio-cpal = ["dep:cpal"]

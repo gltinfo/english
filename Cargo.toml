@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["core", "server", "content", "tools/asr-bench"]
+members = ["core", "server", "content", "tools/asr-bench", "app"]
 
 [workspace.package]
 edition = "2021"
@@ -35,3 +35,11 @@ reqwest = { version = "0.13", features = ["json", "multipart", "query"] }
 csv = "1"
 # Base64-encode Azure Pronunciation-Assessment request header JSON.
 base64 = "0.23"
+# Cross-platform UI framework for mobile (Android/iOS) and desktop apps.
+dioxus = "0.7"
+# Cross-platform native audio I/O (AAudio on Android, CoreAudio on iOS).
+cpal = "0.18"
+# Async WebSocket client over Tokio for audio streaming spike.
+tokio-tungstenite = "0.30"
+# Async SinkExt/StreamExt combinators for WebSocket message frames.
+futures-util = "0.3"

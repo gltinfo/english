@@ -2,6 +2,8 @@
 //! sau này sẽ làm proxy cho LLM / STT / TTS / chấm phát âm (API key chỉ nằm ở đây).
 
 mod config;
+#[cfg(feature = "spike")]
+mod ws_echo;
 
 use anyhow::Context;
 use axum::{extract::Path, http::StatusCode, routing::get, Json, Router};
@@ -51,16 +53,20 @@ async fn buddy(Path(symbol): Path<String>) -> Result<Json<&'static SoundBuddy>, 
 }
 
 fn app() -> Router {
-    Router::new()
+    let router = Router::new()
         .route("/health", get(health))
         .route("/phonemes", get(phonemes))
         .route("/islands", get(islands))
-        .route("/buddies/{symbol}", get(buddy))
-        .layer(
-            TraceLayer::new_for_http()
-                .make_span_with(DefaultMakeSpan::new().level(Level::INFO))
-                .on_response(DefaultOnResponse::new().level(Level::INFO)),
-        )
+        .route("/buddies/{symbol}", get(buddy));
+
+    #[cfg(feature = "spike")]
+    let router = router.route("/ws/echo", get(ws_echo::ws_echo));
+
+    router.layer(
+        TraceLayer::new_for_http()
+            .make_span_with(DefaultMakeSpan::new().level(Level::INFO))
+            .on_response(DefaultOnResponse::new().level(Level::INFO)),
+    )
 }
 
 fn init_tracing(log_format: LogFormat) {
@@ -164,5 +170,87 @@ mod tests {
             .unwrap();
 
         assert_eq!(response.status(), StatusCode::NOT_FOUND);
+    }
+
+    #[cfg(not(feature = "spike"))]
+    #[tokio::test]
+    async fn ws_echo_is_disabled_by_default() {
+        let response = app()
+            .oneshot(
+                Request::builder()
+                    .uri("/ws/echo")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+
+        assert_eq!(response.status(), StatusCode::NOT_FOUND);
+    }
+
+    #[cfg(feature = "spike")]
+    #[tokio::test]
+    async fn ws_echo_returns_binary_audio_verbatim() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let server_handle = tokio::spawn(async move {
+            let _ = axum::serve(listener, app()).await;
+        });
+
+        let mut stream = tokio::net::TcpStream::connect(addr).await.unwrap();
+        let handshake = format!(
+            "GET /ws/echo HTTP/1.1\r\n\
+             Host: {addr}\r\n\
+             Upgrade: websocket\r\n\
+             Connection: Upgrade\r\n\
+             Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\
+             Sec-WebSocket-Version: 13\r\n\r\n"
+        );
+        stream.write_all(handshake.as_bytes()).await.unwrap();
+
+        let mut resp = Vec::new();
+        let mut byte = [0_u8; 1];
+        while !resp.ends_with(b"\r\n\r\n") {
+            stream.read_exact(&mut byte).await.unwrap();
+            resp.push(byte[0]);
+            assert!(resp.len() < 4096, "HTTP upgrade response too large");
+        }
+        let resp_text = std::str::from_utf8(&resp).unwrap();
+        assert!(
+            resp_text.starts_with("HTTP/1.1 101"),
+            "unexpected handshake response: {resp_text}"
+        );
+
+        // Send 1,600 bytes (126 extended 16-bit length) as a masked RFC 6455 binary frame.
+        let expected: Vec<u8> = (0..1_600).map(|i| (i % 251) as u8).collect();
+        let mask = [0x12_u8, 0x34, 0x56, 0x78];
+        let mut frame = Vec::with_capacity(8 + expected.len());
+        frame.push(0x82); // FIN + Binary opcode
+        frame.push(0xFE); // MASK + 126 extended length
+        frame.extend_from_slice(&(expected.len() as u16).to_be_bytes());
+        frame.extend_from_slice(&mask);
+        for (idx, b) in expected.iter().enumerate() {
+            frame.push(b ^ mask[idx % 4]);
+        }
+        stream.write_all(&frame).await.unwrap();
+
+        let mut hdr = [0_u8; 2];
+        stream.read_exact(&mut hdr).await.unwrap();
+        assert_eq!(hdr[0], 0x82);
+        assert_eq!(hdr[1], 126); // Server frames are unmasked.
+
+        let mut ext = [0_u8; 2];
+        stream.read_exact(&mut ext).await.unwrap();
+        let len = usize::from(u16::from_be_bytes(ext));
+        assert_eq!(len, expected.len());
+
+        let mut received = vec![0_u8; len];
+        stream.read_exact(&mut received).await.unwrap();
+        assert_eq!(received, expected);
+
+        let _ = stream.shutdown().await;
+        server_handle.abort();
     }
 }

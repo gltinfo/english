@@ -4,6 +4,10 @@ version = "0.1.0"
 edition.workspace = true
 license.workspace = true
 
+[features]
+default = []
+spike = ["axum/ws"]
+
 [dependencies]
 sound-core = { path = "../core" }
 axum = "0.8"
@@ -18,5 +22,6 @@ tracing-subscriber.workspace = true
 tower-http.workspace = true
 
 [dev-dependencies]
-tower.workspace = true
 http-body-util.workspace = true
+tokio = { version = "1", features = ["io-util"] }
+tower.workspace = true
