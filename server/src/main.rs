@@ -36,7 +36,9 @@ async fn islands() -> Json<Vec<Island>> {
 }
 
 async fn buddy(Path(symbol): Path<String>) -> Result<Json<&'static SoundBuddy>, StatusCode> {
-    sound_core::buddy(&symbol).map(Json).ok_or(StatusCode::NOT_FOUND)
+    sound_core::buddy(&symbol)
+        .map(Json)
+        .ok_or(StatusCode::NOT_FOUND)
 }
 
 fn app() -> Router {

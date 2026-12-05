@@ -106,7 +106,12 @@ pub const PHONEMES: [Phoneme; 44] = [
     p!("s", PairedConsonant, Medium, ["sun", "glasses", "bus"]),
     p!("z", PairedConsonant, Hard, ["zoo", "lazy", "nose"]),
     p!("ʃ", PairedConsonant, Hard, ["shoe", "fishing", "fish"]),
-    p!("ʒ", PairedConsonant, Hard, ["television", "treasure", "garage"]),
+    p!(
+        "ʒ",
+        PairedConsonant,
+        Hard,
+        ["television", "treasure", "garage"]
+    ),
     p!("tʃ", PairedConsonant, Medium, ["chair", "teacher", "watch"]),
     p!("dʒ", PairedConsonant, Hard, ["jam", "orange", "bridge"]),
     // Phụ âm khác (8)
@@ -204,7 +209,11 @@ mod tests {
     #[test]
     fn every_buddy_has_a_phoneme() {
         for b in BUDDIES {
-            assert!(phoneme(b.phoneme).is_some(), "{} không có trong bảng", b.phoneme);
+            assert!(
+                phoneme(b.phoneme).is_some(),
+                "{} không có trong bảng",
+                b.phoneme
+            );
         }
         assert_eq!(buddy("æ").unwrap().name, "Anna Cá Sấu");
     }
