@@ -4,6 +4,8 @@ App điện thoại dạy trẻ em phát âm tiếng Anh theo **bảng 44 âm IP
 
 📄 Ý tưởng chi tiết: [docs/y-tuong-san-pham.md](docs/y-tuong-san-pham.md)
 
+
+📋 Phân chia công việc: [docs/phan-chia-cong-viec.md](docs/phan-chia-cong-viec.md)
 🎨 Thiết kế UI/UX & kiến trúc: [docs/thiet-ke-ui-ux-va-kien-truc.md](docs/thiet-ke-ui-ux-va-kien-truc.md)
 
 ## Cấu trúc
