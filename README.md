@@ -26,3 +26,15 @@ cargo run -p sound-server
 ```
 
 API: `GET /health`, `GET /phonemes` (44 âm theo thứ tự học), `GET /islands`, `GET /buddies/{ký hiệu}`.
+
+## Chạy Postgres khi dev
+
+```bash
+cp .env.example .env
+docker compose up -d db
+set -a && source .env && set +a
+psql "$DATABASE_URL" -c 'select 1'
+docker compose down
+```
+
+*(Dùng `docker compose down -v` nếu muốn xóa sạch dữ liệu volume; nếu máy chưa cài `psql`, chạy `docker compose exec db psql -U sound -d sound_island -c 'select 1'`.)*
