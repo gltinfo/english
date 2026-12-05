@@ -3,6 +3,7 @@
 App điện thoại dạy trẻ em phát âm tiếng Anh theo **bảng 44 âm IPA**. Mỗi âm có một nhân vật AI ("Sound Buddy") nói chuyện với bé, chấm phát âm và góp ý khẩu hình. Viết hoàn toàn bằng **Rust**. Giai đoạn đầu **miễn phí**; tính năng thanh toán sẽ làm sau khi app ổn định và có nhiều người dùng.
 
 📄 Ý tưởng chi tiết: [docs/y-tuong-san-pham.md](docs/y-tuong-san-pham.md)
+
 🎨 Thiết kế UI/UX & kiến trúc: [docs/thiet-ke-ui-ux-va-kien-truc.md](docs/thiet-ke-ui-ux-va-kien-truc.md)
 
 ## Cấu trúc
