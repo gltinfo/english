@@ -8,6 +8,8 @@ App điện thoại dạy trẻ em phát âm tiếng Anh theo **bảng 44 âm IP
 
 📋 Phân chia công việc: [docs/phan-chia-cong-viec.md](docs/phan-chia-cong-viec.md)
 
+🤖 Prompt giao việc cho Gemini Pro: [docs/prompts/](docs/prompts/README.md)
+
 ## Cấu trúc
 
 | Thư mục | Crate | Vai trò |
