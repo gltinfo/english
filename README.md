@@ -1,1 +1,22 @@
-# english
+# Sound Island – Đảo Âm Thanh
+
+App điện thoại dạy trẻ em phát âm tiếng Anh theo **bảng 44 âm IPA**. Mỗi âm có một nhân vật AI ("Sound Buddy") nói chuyện với bé, chấm phát âm và góp ý khẩu hình. Viết hoàn toàn bằng **Rust**. Giai đoạn đầu **miễn phí**; tính năng thanh toán sẽ làm sau khi app ổn định và có nhiều người dùng.
+
+📄 Ý tưởng chi tiết: [docs/y-tuong-san-pham.md](docs/y-tuong-san-pham.md)
+
+## Cấu trúc
+
+| Thư mục | Crate | Vai trò |
+|---|---|---|
+| `core/` | `sound-core` | Dữ liệu dùng chung: 44 âm IPA, khu đảo, thứ tự học, Sound Buddy |
+| `server/` | `sound-server` | API Axum (sau này làm proxy LLM/STT/TTS) |
+| `app/` *(sắp có)* | – | Giao diện điện thoại bằng Dioxus (iOS + Android) |
+
+## Chạy thử
+
+```bash
+cargo test --workspace
+cargo run -p sound-server
+```
+
+API: `GET /health`, `GET /phonemes` (44 âm theo thứ tự học), `GET /islands`, `GET /buddies/{ký hiệu}`.
