@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["core", "server", "content"]
+members = ["core", "server", "content", "tools/asr-bench"]
 
 [workspace.package]
 edition = "2021"
@@ -27,3 +27,11 @@ tower = { version = "0.5", features = ["util"] }
 http-body-util = "0.1"
 # Parse TOML content files for Sound Buddy data.
 toml = "1"
+# Async runtime for concurrent I/O and HTTP requests.
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+# Async HTTP client with JSON and multipart upload support.
+reqwest = { version = "0.13", features = ["json", "multipart", "query"] }
+# Read labels.csv and write benchmark results.csv.
+csv = "1"
+# Base64-encode Azure Pronunciation-Assessment request header JSON.
+base64 = "0.23"
